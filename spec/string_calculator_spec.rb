@@ -33,4 +33,9 @@ RSpec.describe StringCalculator, "#add" do
   it "handles negative numbers correctly" do
     expect(StringCalculator.add("-1,2,-3")).to eq(-2)
   end
+
+  it "handles new lines between numbers" do
+    expect(StringCalculator.add("1\n2,3")).to eq(6)
+    expect(StringCalculator.add("10\n20\n30")).to eq(60)
+  end
 end
