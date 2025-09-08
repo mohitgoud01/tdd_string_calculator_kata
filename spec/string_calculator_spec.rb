@@ -30,8 +30,9 @@ RSpec.describe StringCalculator, "#add" do
     expect(StringCalculator.add("xyz,5,6")).to eq(11)
   end
 
-  it "handles negative numbers correctly" do
-    expect(StringCalculator.add("-1,2,-3")).to eq(-2)
+  it "raises an exception when negative numbers are passed in" do
+    expect { StringCalculator.add("1,-2,3") }.to raise_error("negative numbers not allowed -2")
+    expect { StringCalculator.add("-1,-5,6") }.to raise_error("negative numbers not allowed -1,-5")
   end
 
   it "handles new lines between numbers" do
