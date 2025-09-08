@@ -42,4 +42,14 @@ RSpec.describe StringCalculator, "#add" do
   it "handles combination of new lines and commas" do
     expect(StringCalculator.add("1\n2,3\n4,5")).to eq(15)
   end
+
+  it "supports custom delimiters" do
+    expect(StringCalculator.add("//;\n1;2;3")).to eq(6)
+    expect(StringCalculator.add("//|\n4|5|6")).to eq(15)
+  end
+
+  it "supports custom delimiters with non-numeric values" do
+    expect(StringCalculator.add("//;\n1;abc;3")).to eq(4)
+    expect(StringCalculator.add("//|\nxyz|5|6")).to eq(11)
+  end
 end
