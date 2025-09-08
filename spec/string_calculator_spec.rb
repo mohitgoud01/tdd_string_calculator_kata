@@ -38,4 +38,8 @@ RSpec.describe StringCalculator, "#add" do
     expect(StringCalculator.add("1\n2,3")).to eq(6)
     expect(StringCalculator.add("10\n20\n30")).to eq(60)
   end
+
+  it "handles combination of new lines and commas" do
+    expect(StringCalculator.add("1\n2,3\n4,5")).to eq(15)
+  end
 end
