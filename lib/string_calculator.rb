@@ -1,27 +1,20 @@
 module StringCalculator
-  def self.add(string)
-    return 0 unless string.is_a? String
-    return 0 if string.empty?
-    if string.start_with?("//")
-      delimiter, numbers = string.match(%r{//(.+)\n(.*)})[1,2]
-      nums = numbers.split(/#{Regexp.escape(delimiter)}/).map do |num|
-        Integer(num)
-      rescue ArgumentError
-        0
-      end
-    else
-      nums = string.split(/,|\n/).map do |num|
-        Integer(num)
-      rescue ArgumentError
-        0
-      end
-    end
+    def self.add(string)
+        return 0 unless string.is_a?(String) && !string.empty?
 
-    negatives = nums.select { |n| n < 0 }
-    if negatives.any?
-      raise "negative numbers not allowed #{negatives.join(',')}"
-    end
+        delimiter = /,|\n/
+        numbers = string
 
-    nums.sum
-  end
+        if string.start_with?("//")
+            m = string.match(%r{//(.+)\n(.*)})
+            delimiter = Regexp.new(Regexp.escape(m[1]))
+            numbers = m[2]
+        end
+
+        nums = numbers.split(delimiter).map { |n| Integer(n) rescue 0 }
+        negatives = nums.select { |n| n < 0 }
+        raise "negative numbers not allowed #{negatives.join(',')}" if negatives.any?
+
+        nums.sum
+    end
 end
