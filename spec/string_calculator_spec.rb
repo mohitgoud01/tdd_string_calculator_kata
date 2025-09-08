@@ -11,4 +11,26 @@ RSpec.describe StringCalculator, "#add" do
     expect(StringCalculator.add(nil)).to eq(0)
     expect(StringCalculator.add([])).to eq(0)
   end
+
+  it "returns the number when a single number is passed in as a string" do
+    expect(StringCalculator.add("4")).to eq(4)
+  end
+
+  it "returns the sum of two numbers when two numbers are passed in as a string" do
+    expect(StringCalculator.add("1,2")).to eq(3)
+    expect(StringCalculator.add("10,20")).to eq(30)
+  end
+
+  it "returns the sum of multiple numbers when multiple numbers are passed in as a string" do
+    expect(StringCalculator.add("1,2,3,4,5")).to eq(15)
+  end
+
+  it "ignores non-numeric values and treats them as 0" do
+    expect(StringCalculator.add("1,abc,3")).to eq(4)
+    expect(StringCalculator.add("xyz,5,6")).to eq(11)
+  end
+
+  it "handles negative numbers correctly" do
+    expect(StringCalculator.add("-1,2,-3")).to eq(-2)
+  end
 end
