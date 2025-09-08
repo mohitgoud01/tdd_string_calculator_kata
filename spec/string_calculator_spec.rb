@@ -53,4 +53,14 @@ RSpec.describe StringCalculator, "#add" do
     expect(StringCalculator.add("//;\n1;abc;3")).to eq(4)
     expect(StringCalculator.add("//|\nxyz|5|6")).to eq(11)
   end
+
+  it "raises an exception for negative numbers with custom delimiters" do
+    expect { StringCalculator.add("//;\n1;-2;3") }.to raise_error("negative numbers not allowed -2")
+    expect { StringCalculator.add("//|\n-1|-5|6") }.to raise_error("negative numbers not allowed -1,-5")
+  end
+
+  it "handles custom delimiters along with new lines" do
+    expect(StringCalculator.add("//;\n1;2\n3;4")).to eq(10)
+    expect(StringCalculator.add("//|\n4|5\n6|7")).to eq(22)
+  end
 end
